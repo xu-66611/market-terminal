@@ -49,6 +49,13 @@ def test_sma_and_ema() -> None:
     assert math.isclose(e[2], e[1] + (2 / 3) * (12 - e[1]))
 
 
+@pytest.mark.parametrize("price", [10.0, 10.1])
+def test_flat_prices_match_ma20(price: float) -> None:
+    indicators = compute_indicators([{"close": price} for _ in range(20)])
+    assert indicators["trend"] == "mixed"
+    assert indicators["trend_label"] == "与 MA20 持平"
+
+
 def test_rsi_edge_cases_and_range() -> None:
     assert rsi(list(range(1, 30))) == 100.0
     assert rsi(list(range(30, 1, -1))) == 0.0

@@ -114,7 +114,9 @@ def compute_indicators(items: list[dict[str, Any]]) -> dict[str, Any]:
 
     md = macd(closes)
     rsi14 = rsi(closes, 14)
-    if ma20 is not None and ma60 is not None and last > ma20 > ma60:
+    if ma20 is not None and math.isclose(last, ma20):
+        trend, trend_label = "mixed", "与 MA20 持平"
+    elif ma20 is not None and ma60 is not None and last > ma20 > ma60:
         trend, trend_label = "bull", "多头排列"
     elif ma20 is not None and ma60 is not None and last < ma20 < ma60:
         trend, trend_label = "bear", "空头排列"
